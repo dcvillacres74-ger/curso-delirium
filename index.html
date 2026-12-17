@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delirium en 30 minutos: Curso completo interactivo</title>
+    <style>
+        :root {
+            --blue-bg: #16324f;
+            --blue-sidebar: #11263d;
+            --blue-card: #f5f9ff;
+            --blue-border: #b8d0e8;
+            --accent: #1d5b96;
+            --accent-soft: #d9e9fa;
+            --text-main: #102235;
+            --text-muted: #4a627a;
+            --ok: #147a46;
+            --ok-bg: #e3f6ec;
+            --err: #b42318;
+            --err-bg: #fde8e8;
+            --warn: #b45309;
+            --warn-bg: #fef3c7;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--blue-bg);
+            color: var(--text-main);
+            line-height: 1.55;
+            font-size: 17px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de progreso superior */
+        .top-progress {
+            width: 100%;
+            height: 8px;
+            background: #0d1e30;
+        }
+        .top-progress-fill {
+            height: 100%;
+            width: 12.5%;
+            background: #3b82c4;
+            transition: width 0.3s ease;
+        }
+
+        /* Contenedor principal de dos columnas */
+        .layout {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Barra lateral */
+        .sidebar {
+            background: var(--blue-sidebar);
+            color: #d6e6f7;
+            padding: 1.75rem 1.25rem 2rem;
+            border-right: 1px solid #254568;
+        }
+        .sidebar-title {
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #8fb5db;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-left: 0.75rem;
+        }
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .nav-item {
+            padding: 0.75rem 0.85rem;
+            border-left: 3px solid transparent;
+            border-radius: 0 6px 6px 0;
+            color: #cfe2f5;
+            transition: background 0.2s;
+        }
+        .nav-item.clickable {
+            cursor: pointer;
+        }
+        .nav-item.clickable:hover {
+            background: rgba(217, 233, 250, 0.12);
+        }
+        .nav-item .nav-title {
+            font-weight: 600;
+            font-size: 0.96rem;
+            line-height: 1.3;
+            display: block;
+        }
+        .nav-item .nav-time {
+            display: block;
+            font-size: 0.8rem;
+            color: #8fb5db;
+            margin-top: 0.2rem;
+        }
+        .nav-item.active {
+            background: var(--accent-soft);
+            color: var(--text-main);
+            border-left-color: var(--accent);
+            font-weight: 700;
+        }
+        .nav-item.active .nav-title {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .nav-item.active .nav-time {
+            color: var(--text-muted);
+        }
+
+        /* Área de contenido */
+        .content-wrapper {
+            padding: 2rem 2.25rem 3rem;
+        }
+        .main-card {
+            background: var(--blue-card);
+            border: 1px solid var(--blue-border);
+            border-radius: 12px;
+            padding: 2.25rem 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .part-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 1.1rem;
+        }
+        .intro-text p {
+            font-size: 1.05rem;
+            color: #233b54;
+            margin-bottom: 0.9rem;
+            max-width: 78ch;
+        }
+        .intro-text strong {
+            color: var(--text-main);
+        }
+
+        /* ==== IMÁGENES CLÍNICAS ==== */
+        .clinical-figure {
+            margin: 0 0 1.35rem 0;
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .clinical-figure img {
+            display: block;
+            width: 100%;
+            max-height: 330px;
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+        .clinical-figure figcaption {
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--blue-border);
+            background: #f8fbff;
+        }
+        .presentation-card .clinical-figure {
+            margin-bottom: 0.25rem;
+        }
+        .presentation-card .clinical-figure img {
+            height: 185px;
+        }
+
+        /* ==== VIDEO CLÍNICO (PARTE 2) ==== */
+        .clinical-video {
+            margin: 1rem 0 1rem 0;
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .clinical-video video {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            background: #0d1e30;
+        }
+        .clinical-video figcaption {
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--blue-border);
+            background: #f8fbff;
+        }
+        .video-transcript {
+            margin-top: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 0.85rem 1rem;
+            background: #edf5fd;
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: #1e364f;
+        }
+
+        .hero-banner {
+            background: #dbeafe;
+            border-left: 5px solid var(--accent);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            font-size: 1.02rem;
+        }
+        .teaching-block {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .info-card {
+            background: #edf5fd;
+            border: 1px solid var(--blue-border);
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+        }
+        .info-card h2 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.65rem;
+        }
+        .info-card p, .info-card li {
+            font-size: 1rem;
+            color: #1e364f;
+        }
+        .info-card ul, .info-card ol {
+            padding-left: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .case-card {
+            background: #ffffff;
+            border: 2px solid var(--blue-border);
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+        }
+        .case-card h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+        .case-card p {
+            margin-bottom: 0.7rem;
+            color: #1e364f;
+        }
+        .case-card p:last-child {
+            margin-bottom: 0;
+        }
+        .key-alert {
+            background: #fff7ed;
+            border: 1px solid #fdba74;
+            border-left: 6px solid #c2410c;
+            border-radius: 8px;
+            padding: 1.1rem 1.25rem;
+            color: #7c2d12;
+        }
+        .key-alert strong {
+            color: #9a3412;
+        }
+
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+        .sign-chip {
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.95rem;
+            color: #1e364f;
+        }
+        .sign-chip strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+        }
+
+        .presentation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .presentation-card {
+            background: #ffffff;
+            border: 2px solid var(--blue-border);
+            border-radius: 10px;
+            padding: 1.25rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .presentation-card.hypo { border-top: 5px solid #475569; }
+        .presentation-card.hyper { border-top: 5px solid #b45309; }
+        .presentation-card h3 {
+            font-size: 1.15rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .presentation-card p {
+            font-size: 0.98rem;
+            color: #1e364f;
+        }
+
+        .comparison-table-wrap {
+            overflow-x: auto;
+            margin-top: 0.85rem;
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-radius: 8px;
+        }
+        table.comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        table.comparison-table th {
+            background: #dbeafe;
+            color: #1e3a8a;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--blue-border);
+        }
+        table.comparison-table td {
+            padding: 0.75rem 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            color: #1e364f;
+        }
+        table.comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        table.comparison-table td:first-child {
+            font-weight: 700;
+            color: var(--text-main);
+            background: #f8fafc;
+        }
+
+        .grid-4at {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.85rem;
+            margin-top: 1rem;
+        }
+        .item-4at {
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-top: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+        }
+        .item-4at h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+        .item-4at p {
+            font-size: 0.92rem;
+            color: #334e68;
+        }
+        .item-4at .score-pill {
+            display: inline-block;
+            margin-top: 0.5rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+        }
+        .flow-step {
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-radius: 8px;
+            padding: 0.85rem 0.95rem;
+            font-size: 0.92rem;
+            color: #1e364f;
+        }
+        .flow-step strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.2rem;
+        }
+
+        .cause-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 0.85rem;
+        }
+        .cause-chip {
+            background: #ffffff;
+            border: 1px solid var(--blue-border);
+            border-radius: 999px;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.9rem;
+            color: #1e364f;
+            font-weight: 600;
+        }
+
+        .inline-quiz {
+            margin-top: 1.5rem;
+            background: #ffffff;
+            border: 2px solid var(--blue-border);
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+        }
+        .inline-quiz h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0.9rem;
+        }
+        .inline-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .inline-option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid #c3d7ea;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #fff;
+            transition: all 0.15s;
+        }
+        .inline-option:hover {
+            border-color: var(--accent);
+            background: #f8fbff;
+        }
+        .inline-option.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .inline-option.correct {
+            border-color: var(--ok);
+            background: var(--ok-bg);
+            font-weight: 600;
+        }
+        .inline-option.incorrect {
+            border-color: var(--err);
+            background: var(--err-bg);
+        }
+        .inline-option input[type="radio"],
+        .inline-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+        .inline-feedback {
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .inline-feedback.show {
+            display: block;
+        }
+        .inline-feedback.ok {
+            background: var(--ok-bg);
+            border-left: 4px solid var(--ok);
+            color: #0f4f2d;
+        }
+        .inline-feedback.err {
+            background: var(--err-bg);
+            border-left: 4px solid var(--err);
+            color: #7f1d1d;
+        }
+
+        .quiz-form {
+            margin-top: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .question-card {
+            background: #edf5fd;
+            border: 1px solid var(--blue-border);
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+            transition: border-color 0.2s;
+        }
+        .question-card.urgent {
+            border-left: 5px solid #c2410c;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .question-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+        .urgent-tag {
+            background: #ffedd5;
+            color: #9a3412;
+            border: 1px solid #fdba74;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            background: #ffffff;
+            border: 1px solid #c3d7ea;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+        .option-label:hover {
+            border-color: var(--accent);
+            background: #f8fbff;
+        }
+        .option-label input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #5b7996;
+            border-radius: 50%;
+            flex-shrink: 0;
+            cursor: pointer;
+            background: #fff;
+        }
+        .option-label input[type="radio"]:checked {
+            border-color: var(--accent);
+            background: var(--accent);
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+        .option-label.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .option-label.correct {
+            border-color: var(--ok);
+            background: var(--ok-bg);
+            font-weight: 600;
+        }
+        .option-label.incorrect {
+            border-color: var(--err);
+            background: var(--err-bg);
+        }
+        .option-label.disabled {
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+            border-left: 4px solid var(--accent);
+            background: #ffffff;
+            color: #1e364f;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .explanation-box.ok {
+            border-left-color: var(--ok);
+            background: #f2fbf6;
+        }
+        .explanation-box.err {
+            border-left-color: var(--err);
+            background: #fff5f5;
+        }
+
+        .actions-bar {
+            margin-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+        .btn {
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background: #154675;
+        }
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .btn-secondary:hover {
+            background: var(--accent-soft);
+        }
+
+        .result-banner {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            display: none;
+            border: 2px solid;
+        }
+        .result-banner.show {
+            display: block;
+        }
+        .result-banner.pass {
+            background: var(--ok-bg);
+            border-color: var(--ok);
+            color: #0f4f2d;
+        }
+        .result-banner.fail {
+            background: var(--warn-bg);
+            border-color: var(--warn);
+            color: #78350f;
+        }
+        .result-score {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+        }
+
+        .sources-note {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--blue-border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .author-seal-container {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--blue-border);
+            display: flex;
+            justify-content: center;
+        }
+        .author-seal {
+            display: inline-block;
+            border: 2px solid var(--accent);
+            padding: 0.55rem 1.4rem;
+            border-radius: 6px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background-color: #f8fafc;
+            box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 4px var(--accent);
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #254568;
+            }
+            .content-wrapper {
+                padding: 1.25rem 1rem 2.5rem;
+            }
+            .main-card {
+                padding: 1.4rem 1.2rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .presentation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-progress">
+        <div class="top-progress-fill" id="topProgressFill"></div>
+    </div>
+
+    <div class="layout">
+        <!-- Barra lateral -->
+        <aside class="sidebar" aria-label="Ruta de aprendizaje de 30 minutos">
+            <div class="sidebar-title">LA RUTA DE 30 MINUTOS</div>
+            <ul class="nav-list" id="navList">
+                <li class="nav-item clickable active" data-part="1">
+                    <span class="nav-title">1. Notar el cambio</span>
+                    <span class="nav-time">Aprox. 3 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="2">
+                    <span class="nav-title">2. Reconocer diferentes presentaciones</span>
+                    <span class="nav-time">Aprox. 4 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="3">
+                    <span class="nav-title">3. Averiguar qué es lo habitual y valorar</span>
+                    <span class="nav-time">Aprox. 5 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="4">
+                    <span class="nav-title">4. Actuar con prontitud y buscar causas</span>
+                    <span class="nav-time">Aprox. 3 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="5">
+                    <span class="nav-title">5. Ayudar a la persona a sentirse segura</span>
+                    <span class="nav-time">Aprox. 3 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="6">
+                    <span class="nav-title">6. Prevención del delirium y cuidados cotidianos</span>
+                    <span class="nav-time">Aprox. 3 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="7">
+                    <span class="nav-title">7. Explicar, registrar y apoyar la recuperación</span>
+                    <span class="nav-time">Aprox. 2 minutos</span>
+                </li>
+                <li class="nav-item clickable" data-part="8">
+                    <span class="nav-title">8. Comprueba tu comprensión</span>
+                    <span class="nav-time">Aprox. 7 minutos</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="content-wrapper">
+            <div class="main-card">
+
+                <!-- ============================================================ -->
+                <!-- PARTE 1: NOTAR EL CAMBIO                                     -->
+                <!-- ============================================================ -->
+                <section class="view-section active" id="part1Section">
+                    <div class="part-label">PARTE 1 DE 8 · APROX. 3 MINUTOS</div>
+                    <h1>Notar el cambio</h1>
+
+                    <figure class="clinical-figure">
+                        <img src="img/parte1.jpg" alt="Mujer mayor hospitalizada con los ojos cerrados y cánula nasal de oxígeno">
+                        <figcaption>Una persona que se vuelve más callada y somnolienta de lo habitual necesita valoración tanto como una persona agitada.</figcaption>
+                    </figure>
+
+                    <div class="teaching-block">
+                        <div class="case-card">
+                            <h2>Caso ejemplo</h2>
+                            <p>
+                                La <strong>Sra. Quispe</strong>, de 84 años, tiene demencia y fue ingresada tras una caída. Habitualmente conversa, come de forma independiente y camina con un andador.
+                            </p>
+                            <p>
+                                En su segundo día en el hospital, está mucho menos comunicativa. A ratos está somnolienta, responde lentamente, come poco y necesita más ayuda para ponerse de pie. Su hija dice que el cambio comenzó ayer. En algunos momentos parece más ella misma.
+                            </p>
+                            <p>
+                                Estos cambios necesitan una valoración inmediata. Una persona que se vuelve somnolienta y retraída puede tener delirium, incluso si no está agitada ni se queja de confusión.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Qué significa el delirium</h2>
+                            <p>
+                                El delirium es un cambio súbito en el funcionamiento mental. La persona tiene dificultad para prestar atención y pensar con claridad. Su nivel de alerta o comportamiento puede cambiar. Algunos ven u oyen cosas que otros no ven. El delirium se desarrolla en horas o días, generalmente durante una enfermedad, después de una operación o debido a medicamentos u otros problemas físicos. Los síntomas pueden variar durante el día.
+                            </p>
+                            <p style="margin-top:0.75rem; font-weight:600;">Signos de delirium. No todas las personas presentan todos estos cambios:</p>
+                            <div class="signs-grid">
+                                <div class="sign-chip"><strong>Atención</strong>Dificultad para concentrarse o seguir una conversación.</div>
+                                <div class="sign-chip"><strong>Pensamiento</strong>Discurso desorganizado o ideas confusas.</div>
+                                <div class="sign-chip"><strong>Alerta</strong>Hipoactivo (somnoliento) o hiperactivo (agitado).</div>
+                                <div class="sign-chip"><strong>Percepción</strong>Alucinaciones o interpretaciones erróneas.</div>
+                                <div class="sign-chip"><strong>Comportamiento</strong>Retraimiento, inquietud o cambios bruscos.</div>
+                                <div class="sign-chip"><strong>Curso</strong>Fluctuación a lo largo del día o empeoramiento nocturno.</div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Nota sobre terminología</h2>
+                            <p>
+                                El delirium ha recibido históricamente muchos nombres, como «confusión aguda», y a veces se describe informalmente como «no es él/ella mismo/a». Utilice <strong>«delirium»</strong> como término clínico. No use «confusión aguda» ni otros términos en lugar de «delirium». Una terminología coherente ayuda a los equipos a comunicarse y brinda a pacientes y familias información precisa.
+                            </p>
+                        </div>
+
+                        <div class="key-alert">
+                            La persona puede tener dificultades para entender dónde está o qué está haciendo el personal. Los cuidados habituales pueden resultar aterradores. El delirium requiere valoración y tratamiento inmediatos, junto con cuidados que ayuden a la persona a sentirse segura.
+                            <br><br>
+                            <strong>Cualquier persona que pase tiempo con el paciente puede notar el cambio primero.</strong> No necesita poder diagnosticar delirium antes de pedir ayuda.
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Causas, riesgo y frecuencia</h2>
+                            <ul>
+                                <li><strong>¿Qué causa el delirium?</strong> El delirium ocurre cuando una enfermedad, una operación, medicamentos u otros problemas físicos alteran la función cerebral. Los desencadenantes comunes incluyen infección, hipoxia (bajo oxígeno), dolor y deshidratación. A menudo hay más de un desencadenante presente.</li>
+                                <li><strong>¿Quién tiene mayor riesgo?</strong> Cualquier persona puede desarrollar delirium. El riesgo es mayor en personas mayores, frágiles, con demencia o que ya han sufrido delirium antes.</li>
+                                <li><strong>¿Qué tan frecuente es?</strong> Aproximadamente 1 de cada 4 adultos en salas médicas lo presenta en algún momento del ingreso. También es un signo de enfermedad grave: quienes han tenido delirium tienen aproximadamente el doble de probabilidad de fallecer en los dos años siguientes que personas similares que no lo tuvieron, y más probabilidades de trasladarse a una residencia o desarrollar demencia después. Detectarlo temprano y tratar las causas ofrece la mejor oportunidad.</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Comunique el cambio ahora</h2>
+                            <p>
+                                Informe a la enfermera responsable de la persona o al miembro de mayor jerarquía del personal. Por ejemplo:
+                            </p>
+                            <p style="margin:0.5rem 0; padding:0.75rem 1rem; background:#ffffff; border-left:4px solid var(--accent); border-radius:6px; font-style:italic;">
+                                «La Sra. Quispe está mucho más somnolienta de lo habitual y está comiendo muy poco. Su hija dice que esto comenzó ayer. Por favor, organice una valoración ahora».
+                            </p>
+                            <p>
+                                <strong>Signos de alarma:</strong> si la persona es muy difícil de despertar, tiene problemas respiratorios graves, presenta nueva debilidad en un lado del cuerpo o nueva dificultad para hablar, tiene un cambio nuevo tras una caída o traumatismo craneoencefálico, o empeora rápidamente, active la respuesta de emergencia de su entorno.
+                            </p>
+                        </div>
+
+                        <div class="inline-quiz" id="part1Quiz">
+                            <h3>¿Qué característica hace preocupante el cambio de la Sra. Quispe?</h3>
+                            <div class="inline-options">
+                                <label class="inline-option" id="p1-opt-0">
+                                    <input type="radio" name="p1" value="0">
+                                    <span>Su diagnóstico de demencia por sí solo</span>
+                                </label>
+                                <label class="inline-option" id="p1-opt-1">
+                                    <input type="radio" name="p1" value="1">
+                                    <span>Un cambio nuevo en un día en varias habilidades habituales</span>
+                                </label>
+                                <label class="inline-option" id="p1-opt-2">
+                                    <input type="radio" name="p1" value="2">
+                                    <span>Su necesidad de un andador antes del ingreso</span>
+                                </label>
+                            </div>
+                            <div class="actions-bar" style="margin-top:1rem;">
+                                <button type="button" class="btn btn-primary" id="checkP1Btn">Comprobar esta respuesta</button>
+                            </div>
+                            <div class="inline-feedback" id="p1Feedback"></div>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: NICE CG103; Gibb y cols. (2020); Witlox y cols. (2010); Consenso de terminología de delirium (2020).
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-primary" onclick="switchPart(2)">Siguiente: Reconocer diferentes presentaciones</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 2: RECONOCER DIFERENTES PRESENTACIONES + VIDEO         -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part2Section">
+                    <div class="part-label">PARTE 2 DE 8 · APROX. 4 MINUTOS</div>
+                    <h1>Reconocer diferentes presentaciones</h1>
+
+                    <div class="intro-text">
+                        <p>
+                            El delirium tiene varias apariencias posibles. Compare lo que observa con el estado habitual de la persona y pregunte qué tan rápido cambió.
+                        </p>
+                    </div>
+
+                    <div class="teaching-block">
+                        <div class="presentation-grid">
+                            <div class="presentation-card hypo">
+                                <figure class="clinical-figure">
+                                    <img src="img/parte2-hipo.jpg" alt="Hombre mayor hospitalizado con los ojos cerrados y mascarilla de oxígeno">
+                                    <figcaption>Presentación hipoactiva: somnolencia, retraimiento y baja interacción.</figcaption>
+                                </figure>
+                                <h3>Somnoliento o retraído</h3>
+                                <p>
+                                    La persona puede hablar menos, responder lentamente, perder el hilo de la conversación, moverse menos o dejar de comer y beber como de costumbre. A menudo se denomina <strong>delirium hipoactivo</strong>. Es la forma más frecuente de delirium en personas mayores hospitalizadas y la que más veces pasa desapercibida. La somnolencia y el retraimiento pueden ser menos llamativos que la agitación.
+                                </p>
+                            </div>
+
+                            <div class="presentation-card hyper">
+                                <figure class="clinical-figure">
+                                    <img src="img/parte2-hiper.jpg" alt="Mujer mayor hospitalizada cubriéndose la cara con ambas manos">
+                                    <figcaption>Presentación hiperactiva: inquietud, agitación o malestar intenso.</figcaption>
+                                </figure>
+                                <h3>Inquieto o agitado</h3>
+                                <p>
+                                    La persona puede no poder quedarse quieta, tirar de la ropa de cama o intentar levantarse o irse. A menudo se denomina <strong>delirium hiperactivo</strong>. Algunas personas presentan ambos patrones en momentos diferentes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="inline-quiz" id="part2Quiz">
+                            <h3>Observe la disminución de la interacción</h3>
+                            <p style="font-size:0.98rem; color:#334e68; margin-bottom:0.9rem;">
+                                Describa las acciones y la respuesta del hombre. Considere qué información aún se necesita sobre su estado habitual y cuándo comenzó el cambio.
+                            </p>
+
+                            <!-- VIDEO 20 SEGUNDOS EN PARTE 2 -->
+                            <figure class="clinical-video">
+                                <video controls preload="metadata" playsinline poster="video/testimonio-poster.jpg">
+                                    <source src="video/testimonio-20s.mp4" type="video/mp4">
+                                    Tu navegador no admite la reproducción de video HTML5.
+                                </video>
+                                <figcaption>
+                                    Escena clínica: el adulto mayor participa poco de la comida y no responde a la pregunta del personal de enfermería; deja la cuchara y desvía la mirada.
+                                </figcaption>
+                            </figure>
+                            <div class="video-transcript">
+                                <strong>Guía de observación / transcripción:</strong> La enfermera pregunta: «Señor, ¿por qué no toma su sopa?». El adulto mayor no responde verbalmente, deja lentamente la cuchara sobre la bandeja y mira hacia otro lado con expresión desorientada y ausente (compatible con delirium hipoactivo).
+                            </div>
+
+                            <div class="inline-options">
+                                <label class="inline-option" id="p2-opt-0">
+                                    <input type="checkbox" name="p2" value="0">
+                                    <span>En esta escena, el hombre participa poco de la comida y de la pregunta del personal.</span>
+                                </label>
+                                <label class="inline-option" id="p2-opt-1">
+                                    <input type="checkbox" name="p2" value="1">
+                                    <span>En la práctica, busque información sobre si esto es nuevo y valore enfermedad u otras causas.</span>
+                                </label>
+                                <label class="inline-option" id="p2-opt-2">
+                                    <input type="checkbox" name="p2" value="2">
+                                    <span>La disminución de la capacidad de respuesta también puede requerir valoración de emergencia.</span>
+                                </label>
+                            </div>
+                            <div class="actions-bar" style="margin-top:1rem;">
+                                <button type="button" class="btn btn-primary" id="checkP2Btn">Comprobar observaciones clave</button>
+                            </div>
+                            <div class="inline-feedback" id="p2Feedback"></div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Alucinaciones y creencias inquietantes</h2>
+                            <p>
+                                Algunas personas con delirium ven u oyen cosas que otros no ven. Estas experiencias se denominan <strong>alucinaciones</strong>. Algunas desarrollan creencias aterradoras, como creer que el personal pretende hacerles daño. Ni la agitación ni las alucinaciones son necesarias para diagnosticar delirium. Su ausencia no debe tranquilizarnos cuando alguien presenta un cambio nuevo.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Delirium y demencia: distinciones útiles</h2>
+                            <div class="comparison-table-wrap">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>CARACTERÍSTICA</th>
+                                            <th>DELIRIUM</th>
+                                            <th>DEMENCIA</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Inicio habitual</td>
+                                            <td>Horas o días</td>
+                                            <td>Habitualmente meses o años</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Atención y nivel de alerta</td>
+                                            <td>A menudo cambian; pueden variar durante el día</td>
+                                            <td>Dependen del tipo y la etapa; comparar con el estado habitual de la persona</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deterioro súbito</td>
+                                            <td>Requiere valoración inmediata</td>
+                                            <td>Valorar delirium u otro problema agudo</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Curso a lo largo del día</td>
+                                            <td>Varía de una hora a otra</td>
+                                            <td>Habitualmente estable día a día (la demencia con cuerpos de Lewy también fluctúa)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="key-alert">
+                            El delirium y la demencia con frecuencia coexisten. Si resulta difícil distinguirlos, evalúe y maneje el posible delirium con prontitud. <strong>Una hora más tranquila no lo excluye.</strong>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: NICE CG103; Morandi y cols. (2017); Inouye y cols. (2001).
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(1)">Anterior: Notar el cambio</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPart(3)">Siguiente: Averiguar qué es lo habitual y valorar</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 3: AVERIGUAR QUÉ ES LO HABITUAL Y VALORAR              -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part3Section">
+                    <div class="part-label">PARTE 3 DE 8 · APROX. 5 MINUTOS</div>
+                    <h1>Averiguar qué es lo habitual y valorar</h1>
+
+                    <figure class="clinical-figure">
+                        <img src="img/parte3-dawson.jpg" alt="Hombre mayor con sombrero sentado junto a la cama hospitalaria tomando la mano de su esposa">
+                        <figcaption>Alguien que conoce a la persona puede describir qué es lo habitual y cuándo cambió.</figcaption>
+                    </figure>
+
+                    <div class="hero-banner">
+                        <strong>Estado basal</strong> significa las capacidades y el comportamiento habituales de la persona antes de este cambio. Pregunte a la persona cuando sea posible. La familia, los cuidadores, el personal habitual y los registros clínicos ayudan a establecer qué es lo usual, cuándo comenzó el cambio y si ha variado.
+                    </div>
+
+                    <div class="teaching-block">
+                        <div class="case-card">
+                            <h2>Caso ejemplo</h2>
+                            <p>
+                                Tras la operación de su esposa, el <strong>Sr. Condori</strong> refiere que ella se ha vuelto suspicaz y le cuesta seguir la conversación. El personal pregunta cómo era antes del ingreso. Él describe su memoria habitual, su conversación y sus actividades diarias, y precisa cuándo comenzó el nuevo cambio.
+                            </p>
+                            <p>
+                                <strong>Considere:</strong> ¿qué información sobre su estado habitual y el momento del cambio registraría? Un nuevo problema después de una operación debe impulsar una valoración clínica.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Preguntas clave para establecer la historia</h2>
+                            <ul>
+                                <li>¿Cómo es la persona habitualmente?</li>
+                                <li>¿Qué ha cambiado y cuándo empezó?</li>
+                                <li>¿Ha variado el cambio a lo largo del día?</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Utilice una valoración estructurada: el 4AT</h2>
+                            <p>
+                                El <strong>4AT</strong> es una evaluación breve que ayuda a detectar posible delirium y deterioro cognitivo. El deterioro cognitivo implica dificultad en capacidades mentales como la atención o la memoria. El diagnóstico final requiere valoración clínica.
+                            </p>
+                            <p style="margin-top:0.6rem;">
+                                Distintas unidades usan herramientas diferentes. Esta sección se centra en el 4AT; consulte las instrucciones locales si utiliza otra. Quien lo administra debe ser competente para aplicarlo e interpretarlo. Si está fuera de su rol, comunique el cambio y solicite valoración. La atención urgente debe continuar mientras el equipo valora el delirium.
+                            </p>
+
+                            <div class="grid-4at">
+                                <div class="item-4at">
+                                    <h3>1. Alerta</h3>
+                                    <p>Nivel de vigilia y capacidad de respuesta.</p>
+                                    <span class="score-pill">Puntuación: 0 o 4</span>
+                                </div>
+                                <div class="item-4at">
+                                    <h3>2. Cuatro preguntas</h3>
+                                    <p>Edad, fecha de nacimiento, lugar y año actual.</p>
+                                    <span class="score-pill">Puntuación: 0, 1 o 2</span>
+                                </div>
+                                <div class="item-4at">
+                                    <h3>3. Atención</h3>
+                                    <p>Deletrear o nombrar los meses hacia atrás desde diciembre.</p>
+                                    <span class="score-pill">Puntuación: 0, 1 o 2</span>
+                                </div>
+                                <div class="item-4at">
+                                    <h3>4. Cambio agudo</h3>
+                                    <p>Cambio reciente en el funcionamiento mental o curso fluctuante.</p>
+                                    <span class="score-pill">Puntuación: 0 o 4</span>
+                                </div>
+                            </div>
+
+                            <div class="comparison-table-wrap" style="margin-top:1rem;">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>PUNTUACIÓN TOTAL 4AT</th>
+                                            <th>INTERPRETACIÓN</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>0</td>
+                                            <td>Delirium o deterioro cognitivo grave improbable (pero el delirium sigue siendo posible si la información del ítem 4 está incompleta).</td>
+                                        </tr>
+                                        <tr>
+                                            <td>1–3</td>
+                                            <td>Posible deterioro cognitivo. Interpretar junto con la historia y los hallazgos clínicos.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4–12</td>
+                                            <td>Probable delirium, con o sin deterioro cognitivo. Organizar valoración clínica diagnóstica.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Ejemplo práctico: Sra. Condori</h2>
+                            <p>
+                                Tras su operación, está alerta (<strong>Alerta: 0</strong>). Acierta su edad y el lugar, falla el año y la fecha de nacimiento (<strong>Cuatro preguntas: 2</strong>). Meses hacia atrás: llega hasta agosto y se detiene (<strong>Atención: 1</strong>). Su esposo describe un cambio claro en los últimos dos días (<strong>Cambio: 4</strong>). <strong>Total: 7 → probable delirium.</strong> El equipo organiza valoración clínica y busca causas.
+                            </p>
+                            <p style="margin-top:0.6rem;">
+                                <strong>Caso ilustrado (Sr. Vargas):</strong> agitado al día siguiente de cirugía intestinal. Puntuación 4AT: <strong>11/12</strong> (4 + 2 + 1 + 4). Probable delirium; confirmar clínicamente.
+                            </p>
+                        </div>
+
+                        <div class="key-alert">
+                            <strong>Barreras de comunicación:</strong> ayude a la persona a oír y comprender. Compruebe audífonos y gafas, use intérprete cuando sea necesario y tenga en cuenta dificultades para hablar o comprender el idioma (incluyendo el quechua o aimara si es su lengua habitual). Una barrera de comunicación debe atenderse antes de interpretar el rendimiento.
+                        </div>
+
+                        <div class="inline-quiz" id="part3Quiz">
+                            <h3>Se registró una puntuación 4AT de 0. Un familiar informa de un cambio mental marcado que comenzó ayer y persiste. ¿Qué debe ocurrir?</h3>
+                            <div class="inline-options">
+                                <label class="inline-option" id="p3-opt-0">
+                                    <input type="radio" name="p3" value="0">
+                                    <span>Tranquilizar al familiar diciendo que el delirium ha sido excluido</span>
+                                </label>
+                                <label class="inline-option" id="p3-opt-1">
+                                    <input type="radio" name="p3" value="1">
+                                    <span>Esperar hasta que la puntuación alcance 4</span>
+                                </label>
+                                <label class="inline-option" id="p3-opt-2">
+                                    <input type="radio" name="p3" value="2">
+                                    <span>Valorar la preocupación y revisar el 4AT registrado utilizando la nueva historia</span>
+                                </label>
+                            </div>
+                            <div class="actions-bar" style="margin-top:1rem;">
+                                <button type="button" class="btn btn-primary" id="checkP3Btn">Comprobar esta respuesta</button>
+                            </div>
+                            <div class="inline-feedback" id="p3Feedback"></div>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: Guía oficial del usuario del 4AT; NICE CG103.
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(2)">Anterior: Reconocer presentaciones</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPart(4)">Siguiente: Actuar con prontitud y buscar causas</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 4: ACTUAR CON PRONTITUD Y BUSCAR CAUSAS                -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part4Section">
+                    <div class="part-label">PARTE 4 DE 8 · APROX. 3 MINUTOS</div>
+                    <h1>Actuar con prontitud y buscar causas</h1>
+
+                    <figure class="clinical-figure">
+                        <img src="img/parte4-oximetria.jpg" alt="Mano de adulto mayor con pulsioxímetro mostrando saturación 94 y frecuencia 72">
+                        <figcaption>Las observaciones pertenecen al informe: frecuencia respiratoria, pulso, presión arterial, temperatura y oxígeno.</figcaption>
+                    </figure>
+
+                    <div class="hero-banner">
+                        Un cambio mental nuevo necesita valoración clínica urgente. Informe a la enfermera o clínico responsable y confirme cuándo se realizará la valoración. En una residencia o casa de reposo, utilice la vía de valoración médica urgente. No espere a la visita rutinaria.
+                    </div>
+
+                    <div class="teaching-block">
+                        <div class="case-card">
+                            <h2>En una residencia</h2>
+                            <p>
+                                El <strong>Sr. Huamán</strong>, de 88 años, vive en una residencia. Esta mañana no se ha levantado para desayunar, cosa que nunca falta, y la cuidadora no ha podido captar su atención. La cuidadora principal llama al centro de salud usando la vía urgente de la residencia y explica qué ha cambiado y cuándo. No espera a la visita semanal rutinaria.
+                            </p>
+                        </div>
+
+                        <div class="key-alert">
+                            <strong>No retrase la atención urgente para terminar una prueba de delirium.</strong> Inicie la valoración y el tratamiento de emergencia de inmediato cuando sea necesario. El equipo puede valorar el delirium al mismo tiempo que estos cuidados.
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Comprobación inmediata y observaciones</h2>
+                            <p>
+                                Compruebe el estado inmediato de la persona dentro de su rol. El personal capacitado sigue su procedimiento de evaluación de emergencia, incluida la glucemia capilar si procede. Comunique el cambio mental y las observaciones anormales: frecuencia respiratoria, pulso, presión arterial, temperatura y saturación de oxígeno.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Varios problemas pueden contribuir</h2>
+                            <p>
+                                El clínico busca causas y las trata. Con frecuencia hay más de un desencadenante agudo:
+                            </p>
+                            <div class="cause-grid">
+                                <span class="cause-chip">Infección</span>
+                                <span class="cause-chip">Hipoxemia</span>
+                                <span class="cause-chip">Hipoglucemia</span>
+                                <span class="cause-chip">Fármacos (opioides nuevos o aumentados, anticolinérgicos, benzodiacepinas, hipnóticos)</span>
+                                <span class="cause-chip">Suspensión brusca de alcohol o benzodiacepinas</span>
+                                <span class="cause-chip">Dolor</span>
+                                <span class="cause-chip">Deshidratación</span>
+                                <span class="cause-chip">Estreñimiento</span>
+                                <span class="cause-chip">Retención urinaria</span>
+                                <span class="cause-chip">Traumatismo craneal tras caída</span>
+                            </div>
+                            <p style="margin-top:0.85rem;">
+                                Ejemplos de fármacos implicados: oxibutinina o amitriptilina (efecto anticolinérgico), benzodiacepinas y pastillas para dormir.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Información clínica útil que debe compartir</h2>
+                            <ul>
+                                <li>Cambios en medicamentos, consumo de alcohol, ingesta de líquidos y alimentos, diuresis, deposiciones, sueño y movilidad.</li>
+                                <li>Cualquier caída reciente.</li>
+                                <li>Dolor o malestar, incluyendo la expresión facial cuando el lenguaje es difícil; puede usarse una escala observacional como Abbey Pain Scale o PAINAD.</li>
+                                <li><strong>La confusión aislada no establece una infección urinaria</strong>, ni tampoco una tira reactiva de orina positiva en una persona mayor.</li>
+                            </ul>
+                        </div>
+
+                        <div class="case-card">
+                            <h2>Volver a la Sra. Quispe</h2>
+                            <p>
+                                Su enfermera detecta fiebre y una nueva hipoxemia, y solicita revisión médica urgente. El equipo valora posibles causas e inicia tratamiento. El farmacéutico revisa la medicación. El personal de terapia valora su movilidad y sus actividades cotidianas. Su hija aporta la historia clínica y trae sus audífonos.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Circuito asistencial: Notar, Comunicar, Valorar, Cuidar, Revisar</h2>
+                            <div class="flow-steps">
+                                <div class="flow-step"><strong>Cualquiera</strong>Notar un cambio nuevo respecto a lo habitual.</div>
+                                <div class="flow-step"><strong>Cualquiera</strong>Comunicar a la enfermera o clínico responsable; usar respuesta de emergencia si procede.</div>
+                                <div class="flow-step"><strong>Clínico</strong>Valorar historia, constantes, evaluación estructurada y causas.</div>
+                                <div class="flow-step"><strong>Cualquiera</strong>Cuidar: atender necesidades físicas, reducir malestar y mantener seguridad.</div>
+                                <div class="flow-step"><strong>Clínico</strong>Revisar respuesta; acordar quién revisa después y cuándo.</div>
+                            </div>
+                            <p style="margin-top:0.75rem; font-size:0.92rem;">
+                                Los pasos avanzan en paralelo y la revisión vuelve a la valoración. Todos pueden notar, comunicar, ofrecer ayuda apropiada y comprobar que una preocupación ha sido recibida. La valoración clínica, las pruebas y la prescripción dependen de responsabilidades y competencia profesional.
+                            </p>
+                        </div>
+
+                        <div class="inline-quiz" id="part4Quiz">
+                            <h3>Después de comunicar un cambio nuevo, no se ha realizado revisión y la persona empeora. ¿Qué debe hacer?</h3>
+                            <div class="inline-options">
+                                <label class="inline-option" id="p4-opt-0">
+                                    <input type="radio" name="p4" value="0">
+                                    <span>Buscar ayuda de nuevo urgentemente mediante la vía de escalamiento</span>
+                                </label>
+                                <label class="inline-option" id="p4-opt-1">
+                                    <input type="radio" name="p4" value="1">
+                                    <span>Asumir que el siguiente turno se encargará</span>
+                                </label>
+                                <label class="inline-option" id="p4-opt-2">
+                                    <input type="radio" name="p4" value="2">
+                                    <span>Esperar a completar los cuatro ítems del 4AT</span>
+                                </label>
+                            </div>
+                            <div class="actions-bar" style="margin-top:1rem;">
+                                <button type="button" class="btn btn-primary" id="checkP4Btn">Comprobar esta respuesta</button>
+                            </div>
+                            <div class="inline-feedback" id="p4Feedback"></div>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: NICE CG103; NHS: confusión súbita.
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(3)">Anterior: Averiguar lo habitual</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPart(5)">Siguiente: Ayudar a la persona a sentirse segura</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 5: AYUDAR A LA PERSONA A SENTIRSE SEGURA               -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part5Section">
+                    <div class="part-label">PARTE 5 DE 8 · APROX. 3 MINUTOS</div>
+                    <h1>Ayudar a la persona a sentirse segura</h1>
+
+                    <figure class="clinical-figure">
+                        <img src="img/parte5-seguridad.jpg" alt="Enfermera a la altura de los ojos de una mujer mayor hospitalizada mostrando una foto familiar">
+                        <figcaption>Acérquese dentro de su campo visual, a la altura de los ojos, y explique antes de tocar.</figcaption>
+                    </figure>
+
+                    <div class="hero-banner">
+                        Una persona con delirium puede malinterpretar su entorno o un intento de ayuda. Puede sentirse asustada aunque esté quieta y hable poco. Pregunte cómo se siente. Observe signos de malestar si el lenguaje está limitado.
+                    </div>
+
+                    <div class="teaching-block">
+                        <div class="info-card">
+                            <h2>Enfoque inicial y comunicación</h2>
+                            <ul>
+                                <li>Acérquese dentro de su campo visual, preséntese y compruebe que puede oírle.</li>
+                                <li>Hable con calma, dé una explicación breve cada vez y permita una respuesta.</li>
+                                <li>Explique antes de tocar o iniciar cuidados.</li>
+                                <li>Ejemplo de tranquilización: <em>«Está en el hospital. Soy una de las enfermeras. Ha estado enfermo y eso le ha dificultado pensar con claridad. Le explicaré qué estamos haciendo»</em>.</li>
+                                <li>Use palabras acordes con lo que sabe y puede ofrecer. Si promete volver, cumpla.</li>
+                            </ul>
+                        </div>
+
+                        <div class="key-alert">
+                            Reconozca el miedo sin confirmar que la amenaza es real. <strong>Evite discutir o comprobar repetidamente la memoria.</strong> Pregunte qué suele tranquilizar a la persona. Involucre a alguien familiar si el paciente lo acepta.
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Necesidades físicas y seguridad</h2>
+                            <p>
+                                Compruebe dolor, sed, hambre, vejiga llena, estreñimiento, ruido y postura incómoda. Ayude a usar gafas o audífonos. Si existe riesgo inmediato de daño, solicite ayuda y utilice el enfoque seguro menos restrictivo según la normativa local.
+                            </p>
+                            <p style="margin-top:0.6rem;">
+                                El delirium puede afectar la capacidad para comprender y sopesar una decisión concreta. La capacidad es específica para cada decisión y la valora el clínico según la legislación aplicable. Los deseos de la persona y la opinión de quienes la conocen siguen contando, y los cuidados continúan en su mejor interés.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>La medicación tiene un papel limitado</h2>
+                            <ul>
+                                <li>No existe un tratamiento farmacológico para el delirium en sí.</li>
+                                <li><strong>Nunca prescriba un antipsicótico o benzodiacepina solo porque la persona tenga delirium.</strong></li>
+                                <li>Considérelos únicamente para malestar intratable o riesgos significativos de seguridad que no hayan respondido a medidas no farmacológicas.</li>
+                                <li>Solo un clínico autorizado debe decidir si un fármaco es apropiado: comprueba riesgos individuales, usa la dosis eficaz más baja durante el menor tiempo posible (uno o dos días, no semanas ni meses), y registra planes de monitorización, revisión y suspensión.</li>
+                                <li>Suspenda el fármaco antes del alta salvo autorización explícita de un responsable senior.</li>
+                                <li>Precaución especial: los antipsicóticos pueden causar efectos adversos graves en la enfermedad de Parkinson y la demencia con cuerpos de Lewy.</li>
+                            </ul>
+                            <p style="margin-top:0.6rem;">El cuidado y el tratamiento de las causas continúan.</p>
+                        </div>
+
+                        <div class="inline-quiz" id="part5Quiz">
+                            <h3>¿Cuál es la respuesta más útil ante una persona asustada que cree que el personal le hará daño?</h3>
+                            <div class="inline-options">
+                                <label class="inline-option" id="p5-opt-0">
+                                    <input type="radio" name="p5" value="0">
+                                    <span>Explicarle repetidamente que esa creencia es errónea</span>
+                                </label>
+                                <label class="inline-option" id="p5-opt-1">
+                                    <input type="radio" name="p5" value="1">
+                                    <span>Reconocer el miedo, explicar quién es usted y comprobar si hay malestar físico</span>
+                                </label>
+                                <label class="inline-option" id="p5-opt-2">
+                                    <input type="radio" name="p5" value="2">
+                                    <span>Dejar a la persona sola hasta que desaparezca el miedo</span>
+                                </label>
+                            </div>
+                            <div class="actions-bar" style="margin-top:1rem;">
+                                <button type="button" class="btn btn-primary" id="checkP5Btn">Comprobar esta respuesta</button>
+                            </div>
+                            <div class="inline-feedback" id="p5Feedback"></div>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: MHRA haloperidol advice; NICE CG103.
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(4)">Anterior: Actuar con prontitud</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPart(6)">Siguiente: Prevención y cuidados cotidianos</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 6: PREVENCIÓN DEL DELIRIUM Y CUIDADOS COTIDIANOS       -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part6Section">
+                    <div class="part-label">PARTE 6 DE 8 · APROX. 3 MINUTOS</div>
+                    <h1>Prevención del delirium y cuidados cotidianos</h1>
+
+                    <figure class="clinical-figure">
+                        <img src="img/parte6-prevencion.jpg" alt="Cuidadora acompañando a un adulto mayor con andador en un pasillo">
+                        <figcaption>Movimiento, comidas, bebidas, gafas, audífonos y sueño: varias medidas juntas reducen el delirium.</figcaption>
+                    </figure>
+
+                    <div class="hero-banner">
+                        Movimiento, comidas, bebidas, gafas, audífonos y sueño: varias medidas ordinarias juntas reducen el delirium.
+                        Las personas son más vulnerables cuando son mayores, tienen demencia u otro deterioro cognitivo, fractura de cadera o enfermedad grave. El apoyo debe comenzar antes de que aparezca el delirium.
+                    </div>
+
+                    <div class="teaching-block">
+                        <div class="info-card">
+                            <h2>Eficacia de las medidas combinadas</h2>
+                            <p>
+                                Varias medidas juntas reducen el riesgo de delirium en el hospital en aproximadamente un <strong>40 %</strong> en ensayos clínicos (certeza moderada). Elija las medidas según las necesidades de la persona y revise si el personal ha podido aplicarlas. Las mismas necesidades cotidianas requieren atención durante el delirium.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Áreas clave de cuidado diario</h2>
+                            <ul>
+                                <li><strong>Alimentación, líquidos y confort:</strong> ofrezca ayuda apropiada con comidas y bebidas. Siga las indicaciones de deglución y restricciones de líquidos. Compruebe dolor, intestino y vejiga. Comunique disminución de la ingesta o dificultad para tragar.</li>
+                                <li><strong>Audición y visión:</strong> ayude a usar gafas y audífonos. Compruebe que funcionan y están al alcance. Adapte la comunicación.</li>
+                                <li><strong>Movimiento y sueño:</strong> apoye la movilidad adecuada a su condición con la asistencia y equipamiento necesarios. Reduzca interrupciones evitables por la noche manteniendo las observaciones y tratamientos necesarios.</li>
+                                <li><strong>Contacto familiar y medicación:</strong> ofrezca explicación, contacto familiar y orientación. Evite traslados innecesarios. Solicite revisión de medicamentos por un clínico o farmacéutico cualificado.</li>
+                            </ul>
+                        </div>
+
+                        <div class="key-alert">
+                            Una bebida, un paseo o un audífono por sí solos no garantizan la prevención. El equipo debe abordar los problemas relevantes en conjunto. Una persona puede desarrollar delirium a pesar de recibir cuidados adecuados.
+                        </div>
+
+                        <div class="inline-quiz" id="part6Quiz">
+                            <h3>La Sra. Quispe está somnolienta y apenas ha bebido hoy. ¿Cuál es la acción más segura?</h3>
+                            <div class="inline-options">
+                                <label class="inline-option" id="p6-opt-0">
+                                    <input type="radio" name="p6" value="0">
+                                    <span>Animarle a beber una gran cantidad sin más comprobaciones</span>
+                                </label>
+                                <label class="inline-option" id="p6-opt-1">
+                                    <input type="radio" name="p6" value="1">
+                                    <span>Retirar toda ayuda porque está confusa</span>
+                                </label>
+                                <label class="inline-option" id="p6-opt-2">
+                                    <input type="radio" name="p6" value="2">
+                                    <span>Comunicar el cambio y preguntar a la enfermera o clínico si es seguro ofrecer líquidos</span>
+                                </label>
+                            </div>
+                            <div class="actions-bar" style="margin-top:1rem;">
+                                <button type="button" class="btn btn-primary" id="checkP6Btn">Comprobar esta respuesta</button>
+                            </div>
+                            <div class="inline-feedback" id="p6Feedback"></div>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: NICE CG103; Burton y cols., revisión Cochrane (2021).
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(5)">Anterior: Sentirse segura</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPart(7)">Siguiente: Explicar, registrar y apoyar la recuperación</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 7: EXPLICAR, REGISTRAR Y APOYAR LA RECUPERACIÓN        -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part7Section">
+                    <div class="part-label">PARTE 7 DE 8 · APROX. 2 MINUTOS</div>
+                    <h1>Explicar, registrar y apoyar la recuperación</h1>
+
+                    <figure class="clinical-figure">
+                        <img src="img/parte7-recuperacion.jpg" alt="Adulto mayor de pie junto a una ventana en su casa con bastón">
+                        <figcaption>La recuperación puede continuar tras el alta. Explique qué esperar y a quién contactar si los problemas persisten.</figcaption>
+                    </figure>
+
+                    <div class="hero-banner">
+                        La recuperación puede continuar después del alta. Explique qué esperar y a quién contactar si los problemas persisten.
+                    </div>
+
+                    <div class="teaching-block">
+                        <div class="info-card">
+                            <h2>Explicación a la persona y la familia</h2>
+                            <ul>
+                                <li>Explique el delirium con palabras sencillas: qué ha cambiado, qué está tratando el equipo y cómo se está apoyando a la persona.</li>
+                                <li>Invite a preguntar y a comunicar nuevos cambios.</li>
+                                <li>Muchas personas mejoran al tratar las causas. La recuperación varía: algunos tienen síntomas durante semanas o meses y necesitan apoyo continuado.</li>
+                                <li><strong>Un nuevo deterioro sigue necesitando valoración inmediata.</strong> No asuma que forma parte esperada de la recuperación.</li>
+                                <li>Durante la recuperación, ofrezca la oportunidad de hablar sobre experiencias aterradoras. Aborde cualquier dificultad persistente con el pensamiento, el sueño, el movimiento o las actividades cotidianas. Los síntomas persistentes requieren revisión clínica, nueva valoración de causas y un plan de seguimiento.</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Registre lo suficiente para que la siguiente persona actúe</h2>
+                            <ul>
+                                <li>Estado basal habitual y su fuente.</li>
+                                <li>Nuevos cambios y cuándo comenzaron.</li>
+                                <li>Observaciones y resultados de la evaluación estructurada.</li>
+                                <li>A quién se informó y cuándo.</li>
+                                <li>Acciones realizadas y respuesta obtenida.</li>
+                                <li>Quién revisará a la persona a continuación y cuándo.</li>
+                            </ul>
+                            <p style="margin-top:0.65rem;">
+                                En el traslado o alta, registre el diagnóstico confirmado de delirium, su curso, las dificultades residuales, los cambios de tratamiento y el seguimiento. Entregue los planes de revisión y suspensión de los fármacos iniciados por malestar relacionado con delirium. Explique el plan a la persona y a quienes la apoyan. Facilite un contacto o servicio con nombre para dudas y consejos claros sobre ayuda urgente.
+                            </p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Información para familias</h2>
+                            <p>
+                                Hay recursos descargables para familias en Delirium Support que pueden imprimirse y entregarse. Ofrézcalos junto con una conversación y el plan de cuidados de la persona.
+                            </p>
+                        </div>
+
+                        <div class="sources-note">
+                            Fuentes: NICE CG103; Academy: persistent delirium.
+                        </div>
+                    </div>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(6)">Anterior: Prevención y cuidados</button>
+                        <button type="button" class="btn btn-primary" onclick="switchPart(8)">Siguiente: Comprueba tu comprensión</button>
+                    </div>
+                </section>
+
+                <!-- ============================================================ -->
+                <!-- PARTE 8: COMPRUEBA TU COMPRENSIÓN                            -->
+                <!-- ============================================================ -->
+                <section class="view-section" id="part8Section">
+                    <div class="part-label">PARTE 8 DE 8 · APROX. 7 MINUTOS</div>
+                    <h1>Comprueba tu comprensión</h1>
+
+                    <div class="intro-text">
+                        <p>
+                            Responde a las 10 preguntas y después lee las explicaciones. Puedes repasar la enseñanza
+                            correspondiente e intentarlo de nuevo. Para obtener el certificado de finalización, debes
+                            obtener al menos <strong>8 de 10</strong> y responder correctamente a ambas preguntas de
+                            <strong>acción urgente (2 y 10)</strong>. Revisa y corrige cualquier respuesta urgente fallada.
+                        </p>
+                        <p>Esta es una comprobación formativa de conocimientos.</p>
+                    </div>
+
+                    <form class="quiz-form" id="quizForm"></form>
+
+                    <div class="actions-bar">
+                        <button type="button" class="btn btn-primary" id="submitBtn">Corregir evaluación</button>
+                        <button type="button" class="btn btn-secondary" id="resetBtn">Reiniciar intento</button>
+                        <button type="button" class="btn btn-secondary" onclick="switchPart(1)">Volver a la Parte 1</button>
+                    </div>
+
+                    <div class="result-banner" id="resultBanner" aria-live="polite">
+                        <div class="result-score" id="resultScore"></div>
+                        <div id="resultMessage"></div>
+                    </div>
+                </section>
+
+                <div class="author-seal-container">
+                    <div class="author-seal">Realizado por Dr. Cesar Villacres</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ============================================================
+        // NAVEGACIÓN GENERAL DE LAS 8 PARTES
+        // ============================================================
+        const sections = {
+            1: document.getElementById('part1Section'),
+            2: document.getElementById('part2Section'),
+            3: document.getElementById('part3Section'),
+            4: document.getElementById('part4Section'),
+            5: document.getElementById('part5Section'),
+            6: document.getElementById('part6Section'),
+            7: document.getElementById('part7Section'),
+            8: document.getElementById('part8Section')
+        };
+        const topProgressFill = document.getElementById('topProgressFill');
+        const navItems = document.querySelectorAll('.nav-item.clickable');
+
+        function switchPart(partNumber) {
+            Object.values(sections).forEach(sec => sec.classList.remove('active'));
+            if (sections[partNumber]) {
+                sections[partNumber].classList.add('active');
+                topProgressFill.style.width = ((partNumber / 8) * 100).toFixed(1) + '%';
+            }
+            navItems.forEach(item => {
+                item.classList.toggle('active', Number(item.dataset.part) === partNumber);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => switchPart(Number(item.dataset.part)));
+        });
+
+        // ============================================================
+        // COMPROBACIONES INLINE (PARTES 1 A 6)
+        // ============================================================
+        function setupRadioQuiz(name, feedbackId, checkBtnId, correctVal, okMsg, errMsg) {
+            const feedback = document.getElementById(feedbackId);
+            const btn = document.getElementById(checkBtnId);
+
+            document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    e.target.closest('.inline-option').parentElement
+                        .querySelectorAll('.inline-option')
+                        .forEach(el => el.classList.remove('selected'));
+                    e.target.closest('.inline-option').classList.add('selected');
+                });
+            });
+
+            btn.addEventListener('click', () => {
+                const selected = document.querySelector(`input[name="${name}"]:checked`);
+                if (!selected) {
+                    feedback.className = 'inline-feedback show err';
+                    feedback.textContent = 'Seleccione una opción antes de comprobar.';
+                    return;
+                }
+                if (parseInt(selected.value) === correctVal) {
+                    feedback.className = 'inline-feedback show ok';
+                    feedback.innerHTML = okMsg;
+                } else {
+                    feedback.className = 'inline-feedback show err';
+                    feedback.innerHTML = errMsg;
+                }
+            });
+        }
+
+        // Parte 1
+        setupRadioQuiz(
+            'p1', 'p1Feedback', 'checkP1Btn', 1,
+            '<strong>Correcto.</strong> Lo preocupante es el cambio agudo (en un día) que afecta a varias habilidades habituales respecto a su estado basal.',
+            '<strong>Incorrecto.</strong> La respuesta correcta es: «Un cambio nuevo en un día en varias habilidades habituales».'
+        );
+
+        // Parte 2 (checkbox)
+        const p2Feedback = document.getElementById('p2Feedback');
+        const checkP2Btn = document.getElementById('checkP2Btn');
+        document.querySelectorAll('input[name="p2"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                e.target.closest('.inline-option').classList.toggle('selected', e.target.checked);
+            });
+        });
+        checkP2Btn.addEventListener('click', () => {
+            const checked = document.querySelectorAll('input[name="p2"]:checked').length;
+            if (checked === 0) {
+                p2Feedback.className = 'inline-feedback show err';
+                p2Feedback.textContent = 'Marque al menos una observación antes de comprobar.';
+            } else if (checked === 3) {
+                p2Feedback.className = 'inline-feedback show ok';
+                p2Feedback.innerHTML = '<strong>Correcto.</strong> Las tres observaciones son clave para detectar baja interacción y actuar con seguridad.';
+            } else {
+                p2Feedback.className = 'inline-feedback show err';
+                p2Feedback.innerHTML = '<strong>Revise su selección.</strong> Las tres afirmaciones describen correctamente la escena y la conducta clínica recomendada.';
+            }
+        });
+
+        // Parte 3
+        setupRadioQuiz(
+            'p3', 'p3Feedback', 'checkP3Btn', 2,
+            '<strong>Correcto.</strong> Un 4AT de 0 no excluye delirium si hay nueva información clínica de la familia; se debe valorar y revisar el registro.',
+            '<strong>Incorrecto.</strong> La respuesta correcta es: «Valorar la preocupación y revisar el 4AT registrado utilizando la nueva historia».'
+        );
+
+        // Parte 4
+        setupRadioQuiz(
+            'p4', 'p4Feedback', 'checkP4Btn', 0,
+            '<strong>Correcto.</strong> Ante un empeoramiento sin revisión, debe escalar de nuevo urgentemente por la vía de emergencia.',
+            '<strong>Incorrecto.</strong> La respuesta correcta es: «Buscar ayuda de nuevo urgentemente mediante la vía de escalamiento».'
+        );
+
+        // Parte 5
+        setupRadioQuiz(
+            'p5', 'p5Feedback', 'checkP5Btn', 1,
+            '<strong>Correcto.</strong> Reconocer el miedo sin discutir la creencia, explicar quién es y comprobar malestar físico es el abordaje seguro y empático.',
+            '<strong>Incorrecto.</strong> La respuesta correcta es: «Reconocer el miedo, explicar quién es usted y comprobar si hay malestar físico».'
+        );
+
+        // Parte 6
+        setupRadioQuiz(
+            'p6', 'p6Feedback', 'checkP6Btn', 2,
+            '<strong>Correcto.</strong> Con somnolencia y escasa ingesta, debe comunicar el cambio y consultar si es seguro ofrecer líquidos (valorando deglución).',
+            '<strong>Incorrecto.</strong> La respuesta correcta es: «Comunicar el cambio y preguntar a la enfermera o clínico si es seguro ofrecer líquidos».'
+        );
+
+        // ============================================================
+        // PARTE 8: DATOS Y LÓGICA DE EVALUACIÓN
+        // ============================================================
+        const QUIZ_DATA = [
+            {
+                id: 1,
+                urgent: false,
+                question: "Una persona con demencia se vuelve somnolienta, retraída y con menor capacidad para seguir una conversación a lo largo de un día. ¿Cuál es la mejor interpretación?",
+                options: [
+                    { text: "Esto requiere evaluación por posible delirium.", correct: true },
+                    { text: "Es una consecuencia diaria esperada de la demencia.", correct: false },
+                    { text: "El delirium es improbable si no hay agitación.", correct: false }
+                ],
+                explanation: "Un cambio agudo en el nivel de alerta, la atención o la interacción (incluyendo somnolencia y retraimiento) sugiere delirium, incluso sin agitación. El delirium hipoactivo se infradiagnostica con frecuencia."
+            },
+            {
+                id: 2,
+                urgent: true,
+                question: "Una persona mayor con demencia presenta de forma súbita desorientación, somnolencia y rechazo de líquidos tras un cuadro febril. ¿Cuál es la actuación más urgente?",
+                options: [
+                    { text: "Administrar un sedante potente para controlar la desorientación.", correct: false },
+                    { text: "Valoración médica urgente: constantes, hidratación, dolor, medicación y búsqueda de causa orgánica (p. ej., infección).", correct: true },
+                    { text: "Esperar 48 horas para ver si remite espontáneamente.", correct: false }
+                ],
+                explanation: "El delirium es una urgencia médica. Hay que identificar y tratar desencadenantes potencialmente mortales y evitar la sedación innecesaria."
+            },
+            {
+                id: 3,
+                urgent: false,
+                question: "¿Qué característica clínica ayuda mejor a distinguir el delirium de una demencia preexistente?",
+                options: [
+                    { text: "Inicio agudo, curso fluctuante y alteración de la atención.", correct: true },
+                    { text: "Pérdida progresiva y lenta de memoria durante años.", correct: false },
+                    { text: "Presencia de temblor en reposo bilateral.", correct: false }
+                ],
+                explanation: "El delirium se caracteriza por inicio agudo (horas o días), curso fluctuante y déficit de atención. La demencia tiene un curso crónico y progresivo."
+            },
+            {
+                id: 4,
+                urgent: false,
+                question: "¿Qué presentación del delirium suele pasar más desapercibida en urgencias y planta?",
+                options: [
+                    { text: "Delirium hiperactivo con agitación intensa.", correct: false },
+                    { text: "Delirium hipoactivo con somnolencia, lentitud y escasa respuesta.", correct: true },
+                    { text: "Delirium exclusivamente alucinatorio.", correct: false }
+                ],
+                explanation: "El delirium hipoactivo cursa con hipoactividad, somnolencia y bradipsiquia; se confunde a menudo con cansancio, depresión o demencia avanzada."
+            },
+            {
+                id: 5,
+                urgent: false,
+                question: "¿Cuál de las siguientes medidas ambientales y de cuidados es prioritaria para prevenir y manejar el delirium?",
+                options: [
+                    { text: "Mantener la habitación a oscuras y sin referencias temporales para evitar estímulos.", correct: false },
+                    { text: "Favorecer la orientación, usar gafas y audífonos, mantener ciclo sueño-vigilia y fomentar presencia de familiares.", correct: true },
+                    { text: "Restringir visitas y aplicar sujeciones mecánicas preventivas.", correct: false }
+                ],
+                explanation: "Las intervenciones no farmacológicas son la base: orientación, corrección sensorial, sueño, hidratación, movilidad, evitar sujeciones y favorecer acompañamiento familiar."
+            },
+            {
+                id: 6,
+                urgent: false,
+                question: "¿Qué grupo farmacológico debe revisarse prioritariamente como posible causa reversible de delirium?",
+                options: [
+                    { text: "Fármacos con efecto anticolinérgico, benzodiacepinas, opioides e hipnóticos.", correct: true },
+                    { text: "Suplementos de fibra dietética.", correct: false },
+                    { text: "Vitaminas hidrosolubles en dosis fisiológicas.", correct: false }
+                ],
+                explanation: "Los fármacos anticolinérgicos, sedantes, benzodiacepinas y opioides son desencadenantes frecuentes."
+            },
+            {
+                id: 7,
+                urgent: false,
+                question: "¿Cuál es el papel correcto de los antipsicóticos en el delirium?",
+                options: [
+                    { text: "Son el tratamiento de primera línea en todos los pacientes con delirium.", correct: false },
+                    { text: "Reservarlos para agitación grave con riesgo inminente para el paciente o el personal, tras fracaso de medidas no farmacológicas.", correct: true },
+                    { text: "Deben mantenerse de forma prolongada durante meses para evitar recaídas.", correct: false }
+                ],
+                explanation: "Los antipsicóticos no tratan la causa del delirium ni acortan su duración de forma sistemática. Se usan a dosis mínima y por el menor tiempo posible solo si hay riesgo grave."
+            },
+            {
+                id: 8,
+                urgent: false,
+                question: "Durante la recuperación de un episodio de delirium, ¿qué información es esencial registrar y comunicar?",
+                options: [
+                    { text: "Únicamente la puntuación de ingreso hospitalario.", correct: false },
+                    { text: "Cambios en cognición y función, desencadenantes identificados, tratamiento aplicado y plan de seguimiento.", correct: true },
+                    { text: "Solo si fue necesario usar sedantes.", correct: false }
+                ],
+                explanation: "Una comunicación estructurada entre turnos y niveles asistenciales reduce recurrencias y facilita la recuperación funcional y cognitiva."
+            },
+            {
+                id: 9,
+                urgent: false,
+                question: "Un paciente con demencia leve recupera su estado cognitivo y funcional basal tras tratarse una neumonía. ¿Cómo se interpreta?",
+                options: [
+                    { text: "Es frecuente que el delirium revierta al tratar la causa, aunque persiste mayor riesgo de deterioro y caídas.", correct: true },
+                    { text: "Confirma que nunca existió un cuadro de delirium.", correct: false },
+                    { text: "Indica que la demencia previa ha desaparecido.", correct: false }
+                ],
+                explanation: "El delirium puede revertir, pero haberlo sufrido aumenta el riesgo futuro de deterioro cognitivo, caídas y nueva hospitalización."
+            },
+            {
+                id: 10,
+                urgent: true,
+                question: "Una persona con demencia y delirium hipoactivo deja de beber, presenta hipotensión y oliguria. ¿Qué actitud corresponde?",
+                options: [
+                    { text: "Esperar a la siguiente revisión programada en 24-48 horas.", correct: false },
+                    { text: "Valoración médica urgente y derivación por deshidratación y posible sepsis o deterioro orgánico.", correct: true },
+                    { text: "Aumentar la sedación para que permanezca tranquilo.", correct: false }
+                ],
+                explanation: "La hipotensión, oliguria e ingesta nula indican gravedad y posible sepsis o fracaso orgánico. Requiere evaluación urgente, fluidoterapia y estudio etiológico."
+            }
+        ];
+
+        const quizForm = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultBanner = document.getElementById('resultBanner');
+        const resultScore = document.getElementById('resultScore');
+        const resultMessage = document.getElementById('resultMessage');
+        let submitted = false;
+
+        function renderQuiz() {
+            quizForm.innerHTML = '';
+            QUIZ_DATA.forEach((q) => {
+                const card = document.createElement('div');
+                card.className = 'question-card' + (q.urgent ? ' urgent' : '');
+                card.id = `q-card-${q.id}`;
+
+                let optionsHtml = '';
+                q.options.forEach((opt, idx) => {
+                    optionsHtml += `
+                        <label class="option-label" id="opt-${q.id}-${idx}">
+                            <input type="radio" name="q${q.id}" value="${idx}">
+                            <span>${opt.text}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-title">${q.id}. ${q.question}</div>
+                        ${q.urgent ? '<span class="urgent-tag">Acción urgente</span>' : ''}
+                    </div>
+                    <div class="options-list">
+                        ${optionsHtml}
+                    </div>
+                    <div class="explanation-box" id="exp-${q.id}"></div>
+                `;
+
+                quizForm.appendChild(card);
+            });
+
+            quizForm.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (submitted) return;
+                    const name = e.target.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        r.closest('.option-label').classList.remove('selected');
+                    });
+                    e.target.closest('.option-label').classList.add('selected');
+                });
+            });
+        }
+
+        function gradeQuiz() {
+            submitted = true;
+            let score = 0;
+            let urgent1Correct = false;
+            let urgent2Correct = false;
+            let unanswered = 0;
+
+            QUIZ_DATA.forEach((q) => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const expBox = document.getElementById(`exp-${q.id}`);
+
+                if (!selected) unanswered++;
+
+                const selectedIdx = selected ? parseInt(selected.value) : -1;
+                const isCorrect = selectedIdx >= 0 && q.options[selectedIdx].correct;
+
+                if (isCorrect) score++;
+                if (q.id === 2 && isCorrect) urgent1Correct = true;
+                if (q.id === 10 && isCorrect) urgent2Correct = true;
+
+                q.options.forEach((opt, idx) => {
+                    const label = document.getElementById(`opt-${q.id}-${idx}`);
+                    label.classList.add('disabled');
+                    if (opt.correct) {
+                        label.classList.add('correct');
+                    } else if (idx === selectedIdx && !opt.correct) {
+                        label.classList.add('incorrect');
+                    }
+                });
+
+                expBox.className = 'explanation-box show ' + (isCorrect ? 'ok' : 'err');
+                expBox.innerHTML = `<strong>${isCorrect ? 'Correcto:' : 'Incorrecto:'}</strong> ${q.explanation}`;
+            });
+
+            const passed = score >= 8 && urgent1Correct && urgent2Correct;
+
+            resultBanner.className = 'result-banner show ' + (passed ? 'pass' : 'fail');
+            resultScore.textContent = `Puntuación: ${score} / 10`;
+
+            if (passed) {
+                resultMessage.innerHTML = `
+                    <strong>Certificado de finalización obtenido.</strong> Has superado el umbral de 8/10 y
+                    respondido correctamente a ambas preguntas de acción urgente (2 y 10).
+                    ${unanswered > 0 ? `(${unanswered} pregunta(s) quedaron sin responder).` : ''}
+                `;
+            } else {
+                const reasons = [];
+                if (score < 8) reasons.push(`necesitas al menos 8/10 (obtuviste ${score}/10)`);
+                if (!urgent1Correct) reasons.push("debes corregir la pregunta urgente 2");
+                if (!urgent2Correct) reasons.push("debes corregir la pregunta urgente 10");
+                if (unanswered > 0) reasons.push(`quedaron ${unanswered} pregunta(s) sin responder`);
+                resultMessage.innerHTML = `
+                    <strong>Aún no superado.</strong> Repasa las explicaciones e inténtalo de nuevo: ${reasons.join("; ")}.
+                `;
+            }
+
+            resultBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            submitted = false;
+            resultBanner.className = 'result-banner';
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        submitBtn.addEventListener('click', gradeQuiz);
+        resetBtn.addEventListener('click', resetQuiz);
+
+        // Inicializar
+        renderQuiz();
+        topProgressFill.style.width = '12.5%';
+    </script>
+</body>
+</html>
